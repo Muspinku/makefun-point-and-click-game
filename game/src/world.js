@@ -41,7 +41,7 @@ export function clickDialog(state, audio, x, y) {
 
 function useItemOnHotspot(state, audio, itemId, spot) {
   if (spot.id === 'laci' && itemId === 'kunci') {
-    if (hasItem(state, 'minyak')) { state.message = 'Laci sudah terbuka. Minyak lampunya sudah kauambil.'; return; }
+    if (hasItem(state, 'minyak')) { state.message = 'Laci sudah terbuka. Minyak lampunya sudah kau ambil.'; return; }
     addItem(state, 'minyak');
     completeObjective(state, 'minyak');
     pushLog(state, 'Laci terbuka! Di dalamnya: sebotol Minyak Lampu.');
@@ -92,7 +92,7 @@ export function clickHotspot(state, audio, spot) {
     return;
   }
   if (spot.id === 'laci') {
-    if (hasItem(state, 'minyak')) { state.message = 'Laci sudah kosong — minyaknya sudah kauambil.'; return; }
+    if (hasItem(state, 'minyak')) { state.message = 'Laci sudah kosong — minyaknya sudah kau ambil.'; return; }
     if (hasItem(state, 'kunci')) { useItemOnHotspot(state, audio, 'kunci', spot); return; }
     state.message = 'Laci kios terkunci. Kuncinya ada pada Pak Darman, tukang pos itu.';
     audio.playError();

@@ -196,7 +196,7 @@ function drawBasket(ctx) {
 
 function drawLetter(ctx) {
   ctx.save();
-  ctx.translate(660, 500);
+  ctx.translate(705, 485);
   ctx.rotate(-0.12);
   ctx.fillStyle = '#f5e6c8';
   ctx.fillRect(-22, -14, 44, 28);
@@ -382,12 +382,19 @@ function drawHud(ctx, state) {
   // Log.
   ctx.fillStyle = 'rgba(20,12,6,0.6)';
   roundRect(ctx, 12, 180, 300, 86, 10); ctx.fill();
+  // Log — gambar SEMUA baris hasil wrap (maks 4 baris muat di panel),
+  // bukan hanya baris pertama tiap entri yang terpotong di tengah kalimat.
   ctx.fillStyle = '#d5c9a8';
   ctx.font = 'italic 12px Georgia, serif';
-  state.log.slice(0, 3).forEach((line, i) => {
-    const wrapped = wrapText(ctx, line, 276);
-    ctx.fillText(wrapped[0] || '', 22, 200 + i * 22);
-  });
+  let logY = 200;
+  for (const line of state.log.slice(0, 3)) {
+    for (const part of wrapText(ctx, line, 276)) {
+      if (logY > 252) break;
+      ctx.fillText(part, 22, logY);
+      logY += 16;
+    }
+    if (logY > 252) break;
+  }
   // Pesan (toast) di tengah atas adegan.
   if (state.message) {
     ctx.font = '15px Georgia, serif';
@@ -520,7 +527,7 @@ function drawEndCard(ctx, state, won) {
   });
   ctx.fillStyle = '#d5c9a8';
   ctx.font = '15px Georgia, serif';
-  ctx.fillText(`Langkah yang kauambil: ${state.moves}   ·   Tujuan selesai: ${Object.values(state.objectivesDone).filter(Boolean).length}/4`, 640, 380);
+  ctx.fillText(`Langkah yang kau ambil: ${state.moves}   ·   Tujuan selesai: ${Object.values(state.objectivesDone).filter(Boolean).length}/4`, 640, 380);
   ctx.fillStyle = '#ffe27a';
   roundRect(ctx, 520, 406, 240, 48, 10); ctx.fill();
   ctx.fillStyle = '#3a2a18';
@@ -561,7 +568,7 @@ export function createRenderer(canvas) {
     drawLetter(ctx);
     drawCharacter(ctx, 'nenek', 300, 430, time);
     drawCharacter(ctx, 'darman', 880, 440, time);
-    drawCharacter(ctx, 'player', 640, 430, time);
+    drawCharacter(ctx, 'player', 440, 460, time);
     if (state.screen === 'play') {
       drawHotspotMarkers(ctx, state, time);
       drawHud(ctx, state);

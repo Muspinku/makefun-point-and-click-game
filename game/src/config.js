@@ -19,7 +19,7 @@ export const HOTSPOTS = [
   { id: 'laci', x: 560, y: 520, r: 46, label: 'Laci Kios', verb: 'Buka', kind: 'prop' },
   { id: 'mercusuar', x: 1150, y: 330, r: 70, label: 'Mercusuar', verb: 'Periksa', kind: 'prop' },
   { id: 'jamu', x: 180, y: 540, r: 44, label: 'Keranjang Jamu', verb: 'Ambil', kind: 'prop' },
-  { id: 'surat', x: 660, y: 500, r: 40, label: 'Surat Wasiat', verb: 'Baca', kind: 'prop' },
+  { id: 'surat', x: 705, y: 485, r: 40, label: 'Surat Wasiat', verb: 'Baca', kind: 'prop' },
 ];
 
 export const OBJECTIVES = [
@@ -56,7 +56,7 @@ export const DIALOGS = {
   },
   nenekAfterJamu: {
     speaker: 'Nenek Sari',
-    lines: ['Jamu sudah kauantar? Bagus. Pak Darman itu keras kepala, tapi hatinya lembut.'],
+    lines: ['Jamu sudah kau antar? Bagus. Pak Darman itu keras kepala, tapi hatinya lembut.'],
     choices: [{ text: 'Saya lanjutkan, Nek.', next: null }],
   },
   darmanFirst: {

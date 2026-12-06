@@ -46,7 +46,7 @@ export function stageShot(name, state) {
     state.moves = 11;
     state.hoverHotspot = 'darman';
     openDialog(state, 'darmanAfter');
-    state.message = 'Pak Darman mengingat jamu yang kauantar — dan membalasnya dengan kunci.';
+    state.message = 'Pak Darman mengingat jamu yang kau antar — dan membalasnya dengan kunci.';
     return 'play';
   }
   if (name === 'win') {
